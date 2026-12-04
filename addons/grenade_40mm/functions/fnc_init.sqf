@@ -37,6 +37,9 @@ GVAR(registry) = createHashMapFromArray [
 
 ["CAManBase", "fired", {
     params ["_unit", "_w", "_m", "_md", "_ammo", "_mag", "_proj"];
+    // Fired runs on every machine; only the shooter's machine deploys, or each
+    // machine spawns its own (global) parachute and payload.
+    if (!local _unit) exitWith {};
     private _entry = GVAR(registry) getOrDefault [_ammo, []];
     if (_entry isEqualTo []) exitWith {};
     [_unit, _proj, _entry] call FUNC(handle);

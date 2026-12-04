@@ -1,6 +1,6 @@
 // Magazines on vanilla PLACEHOLDER bodies (reparent to the real mod mag for
 // correct model). counts/initSpeed set per caliber; each joins its CBA
-// magazineWell (see CfgMagazinewells.hpp).
+// magazineWell (see CfgMagazineWells.hpp).
 class CfgMagazines {
     class 30Rnd_762x39_Mag_F;      // 9x39 placeholder body
     class 30Rnd_556x45_Stanag;     // 5.7x28 placeholder body

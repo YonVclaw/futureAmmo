@@ -1,6 +1,6 @@
 // FA rounds on rearma's own US magazine bodies, so the arsenal and the weapon
 // show the right model. Every magazine joins the rearma well its body already
-// lives in (CfgMagazinewells.hpp); the M250 and KAC AMG belts get new wells,
+// lives in (CfgMagazineWells.hpp); the M250 and KAC AMG belts get new wells,
 // wired in CfgWeapons.hpp. Rifle / MG loads carry the full tracer set; shot,
 // PDW, pistol and underwater loads have none. Belt bodies that fire a tracer
 // every third round are reset so tracers only come from the _T_ variants.

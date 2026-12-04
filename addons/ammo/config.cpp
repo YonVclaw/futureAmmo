@@ -1643,4 +1643,4 @@ class CfgPatches {
 #include "CfgAmmo.hpp"
 #include "ATragMX_Presets.hpp"
 #include "CfgMagazines.hpp"
-#include "CfgMagazinewells.hpp"
+#include "CfgMagazineWells.hpp"

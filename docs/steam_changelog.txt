@@ -1,3 +1,20 @@
+[h1]Fixes — pylons, airburst rounds, Kuma ammo, 40mm parachutes[/h1]
+
+[list]
+[*][b]Ghost pylon munitions loading with 0 ammo / missing from ACE pylons[/b] — the aircraft weapons now accept every Ghost pylon load (AA, SEAD, cruise, anti-ship, Warhammer, Wraith, Hydra-P, 6.5 gun pods). They fire properly and show up in the ACE pylon menu. The AGM-205 Warhammer pylon was also broken on its own and now appears on the Macer pylons.
+[*][b]AHEAD / ABM / PROX bursting at the muzzle[/b] — the airburst fuze now arms 50 m out, so troops beside the gun no longer set it off. It also only bursts near enemies of the crew's actual side, so it won't pop over friendly troops, and Antistasi-style crews in another faction's vehicle work correctly. Covers 30mm ABM / PROX, 35mm AHEAD and the 105 / 120 / 125mm airburst rounds.
+[*][b]120mm HE-AB and AMP doing no damage[/b] — the airburst deleted the shell instead of exploding it. The real warhead now bursts at the fuze point, so blast and ACE fragmentation hit infantry and vehicles. Same fix for every other airburst shell above.
+[*][b]Kuma (Leopard) spawning without cannon ammo[/b] — fixed. FA no longer touches that gun's magazine list directly; it picks up the FA 120mm rounds from the Slammer gun it's based on.
+[*][b]40mm parachute rounds spawning extra chutes in multiplayer[/b] — the EMP, relay, smoke, decoy, sensor and jammer rounds now deploy once, from the shooter's machine, instead of once per connected machine. The EMP screen effect still reaches every affected player.
+[*][b]Airburst duplicates in multiplayer[/b] — vehicle airburst rounds are now tracked only on the firing machine.
+[/list]
+
+Known: vanilla 30mm IFVs and 35mm guns (including the JCA Skynex) accept the FA rounds but don't spawn with them. Load them through Zeus or a script for now.
+
+Also in this update: config tidy-up (magazine well file and class name casing). No change in behaviour.
+
+[hr][/hr]
+
 [h1]New — rearma compatibility[/h1]
 
 Three new compat addons wire Future Ammunition into rearma's Chinese, Russian and US weapon packs. They load only when rearma is running, and every magazine is built on rearma's own magazine models — black, tan, camo, transparent and AP-marked alike.

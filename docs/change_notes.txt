@@ -1,3 +1,55 @@
+== Fixes: airburst engine, maincaliber Kuma, grenade_40mm locality, pylons ==
+
+pylons (missiles + vehicles)
+  Every FA Pylon* magazine is now listed on its pylonWeapon. hardpoints[] put
+  them on the pylon, but the weapon didn't accept them: model shown, 0 ammo,
+  and missing from ACE's pylon menu (getCompatiblePylonMagazines).
+    missiles_SCALPEL          <- Wraith 1/3-rack
+    missiles_DAGR             <- Hydra-P 12-rack
+    Missile_AGM_02_Plane_CAS_01_F <- Warhammer, SEAD / cruise / anti-ship x3
+    Missile_AA_04_Plane_CAS_01_F  <- short-range IR AA x3 (new reopen)
+    Missile_AA_03_Plane_CAS_02_F  <- medium + long AA x6 (new reopen)
+    LMG_RCWS (-> LMG_Minigun_heli) <- all 6.5 2000Rnd gun pod belts + aliases
+  FA_PylonMissile_1Rnd_AGM205_Warhammer was parented to
+  PylonMissile_1Rnd_Missile_AGM_02_F, which doesn't exist in vanilla (empty
+  stub, no model / hardpoints). Now PylonRack_1Rnd_Missile_AGM_02_F.
+
+mediumcaliber (also drives maincaliber airburst)
+  fnc_trackShell   - 50 m fuze arming distance (ARM_DISTANCE); swept check starts
+                     at the arming point. Firing vehicle and its crew ignored.
+                     IFF: targets must be enemies of side group _firer (getFriend
+                     < 0.6), so cross-faction crews (Antistasi) read correctly.
+  fnc_detonateShell- shell is moved to the burst point and triggerAmmo'd instead
+                     of deleteVehicle'd, so its own indirectHit + ACE frag apply.
+                     The old path did zero damage: vehicles were never hit and
+                     setDamage on infantry is ignored by ACE medical. Scripted
+                     damage (faction scaling / cuasCeiling) now UAVs only.
+  fnc_initEngine   - fired EH exits unless the gunner (or vehicle) is local;
+                     Fired runs on every machine and each was bursting its copy.
+
+maincaliber
+  CfgWeapons       - removed the cannon_120mm_long += reopen. It inherits
+                     magazines[] from cannon_120mm, and the += replaced the
+                     inherited vanilla list with FA mags only, so the Kuma spawned
+                     with incompatible cannon ammo. Kuma now inherits the
+                     extended cannon_120mm list.
+
+grenade_40mm
+  fnc_init         - fired EH exits unless _unit is local. Every machine was
+                     running the CHUTE handler and creating its own global
+                     parachute and payload (2 chutes on a 2-machine session).
+  fnc_emp / NEW fnc_empFx - EMP blur + hint now remoteExec'd to each affected
+                     player, since the effect runs on the shooter's machine only.
+
+Cleanup
+  CfgMagazinewells -> CfgMagazineWells (class + file names, includes updated);
+  CtrlMenuStrip -> ctrlMenuStrip in main/DisplayEden.hpp. Clears HEMTT L-C19.
+
+Open
+  Vanilla 30mm IFV / 35mm turret loadouts (and JCA Skynex) don't carry FA mags;
+  weapons accept them. Needs per-vehicle Turrets magazines[] like vehicles/
+  CfgVehicles.hpp does for mortars.
+
 == New: rearma compat — rearma_cn / rearma_rus / rearma_us ==
 
 NEW — three compat addons, one per rearma weapon pack (cn_weapon, rus_weapon,

@@ -100,5 +100,5 @@ class CfgPatches {
 };
 
 #include "CfgMagazines.hpp"
-#include "CfgMagazinewells.hpp"
+#include "CfgMagazineWells.hpp"
 #include "CfgWeapons.hpp"

@@ -3,7 +3,7 @@
 //  that reference these shared magwells. Reuses existing FA mags from
 //  ghostfa_ammo (no new mags).
 // =====================================================================
-class CfgMagazinewells {
+class CfgMagazineWells {
     // ---- 5.56 — AUG (Atlas) ----
     class AUG_556x45 {
         ADDON[] += {

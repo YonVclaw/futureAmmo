@@ -19,6 +19,27 @@
     "FA_b_200Rnd_762_XM751_CTEP_T_Red", "FA_200Rnd_762_XM751_CTEP_T_Red", "FA_b_200Rnd_762_XM751_CTEP_T_Yellow", "FA_200Rnd_762_XM751_CTEP_T_Yellow", "FA_b_200Rnd_762_XM751_CTEP_T_Green", "FA_200Rnd_762_XM751_CTEP_T_Green", \
     "FA_b_200Rnd_762_XM751_CTEP_T_White", "FA_200Rnd_762_XM751_CTEP_T_White", "FA_b_200Rnd_762_XM751_CTEP_T_Blue", "FA_200Rnd_762_XM751_CTEP_T_Blue", "FA_b_200Rnd_762_XM751_CTEP_T_Orange", "FA_200Rnd_762_XM751_CTEP_T_Orange", "FA_b_200Rnd_762_XM751_CTEP_T_IR", "FA_200Rnd_762_XM751_CTEP_T_IR"
 
+// 6.5 gun pod belts (Orca pylon). Their pylonWeapon is LMG_Minigun_heli, which
+// inherits LMG_RCWS's magazines[]; vanilla lists PylonWeapon_2000Rnd_65x39_belt
+// there too. Old FA_PylonWeapon_* alias names included for saved missions.
+#define FA_MAGS_65_PYLON \
+    "FA_b_PylonWeapon_2000Rnd_65x39_belt_T_Red", "FA_b_PylonWeapon_2000Rnd_65x39_belt_T_Yellow", "FA_b_PylonWeapon_2000Rnd_65x39_belt_T_Green", \
+    "FA_b_PylonWeapon_2000Rnd_65x39_belt_T_White", "FA_b_PylonWeapon_2000Rnd_65x39_belt_T_Blue", "FA_b_PylonWeapon_2000Rnd_65x39_belt_T_Orange", \
+    "FA_b_PylonWeapon_2000Rnd_65x39_Belt_Mk328_T_Red", "FA_b_PylonWeapon_2000Rnd_65x39_Belt_Mk328_T_Yellow", "FA_b_PylonWeapon_2000Rnd_65x39_Belt_Mk328_T_Green", \
+    "FA_b_PylonWeapon_2000Rnd_65x39_Belt_Mk328_T_White", "FA_b_PylonWeapon_2000Rnd_65x39_Belt_Mk328_T_Blue", "FA_b_PylonWeapon_2000Rnd_65x39_Belt_Mk328_T_Orange", \
+    "FA_b_PylonWeapon_2000Rnd_65x39_Belt_XM892_T_Red", "FA_b_PylonWeapon_2000Rnd_65x39_Belt_XM892_T_Yellow", "FA_b_PylonWeapon_2000Rnd_65x39_Belt_XM892_T_Green", \
+    "FA_b_PylonWeapon_2000Rnd_65x39_Belt_XM892_T_White", "FA_b_PylonWeapon_2000Rnd_65x39_Belt_XM892_T_Blue", "FA_b_PylonWeapon_2000Rnd_65x39_Belt_XM892_T_Orange", \
+    "FA_b_PylonWeapon_2000Rnd_65x39_Belt_Mk331_AP_T_Red", "FA_b_PylonWeapon_2000Rnd_65x39_Belt_Mk331_AP_T_Yellow", "FA_b_PylonWeapon_2000Rnd_65x39_Belt_Mk331_AP_T_Green", \
+    "FA_b_PylonWeapon_2000Rnd_65x39_Belt_Mk331_AP_T_White", "FA_b_PylonWeapon_2000Rnd_65x39_Belt_Mk331_AP_T_Blue", "FA_b_PylonWeapon_2000Rnd_65x39_Belt_Mk331_AP_T_Orange", \
+    "FA_PylonWeapon_2000Rnd_65x39_belt_T_Red", "FA_PylonWeapon_2000Rnd_65x39_belt_T_Yellow", "FA_PylonWeapon_2000Rnd_65x39_belt_T_Green", \
+    "FA_PylonWeapon_2000Rnd_65x39_belt_T_White", "FA_PylonWeapon_2000Rnd_65x39_belt_T_Blue", "FA_PylonWeapon_2000Rnd_65x39_belt_T_Orange", \
+    "FA_PylonWeapon_2000Rnd_65x39_Belt_Mk328_T_Red", "FA_PylonWeapon_2000Rnd_65x39_Belt_Mk328_T_Yellow", "FA_PylonWeapon_2000Rnd_65x39_Belt_Mk328_T_Green", \
+    "FA_PylonWeapon_2000Rnd_65x39_Belt_Mk328_T_White", "FA_PylonWeapon_2000Rnd_65x39_Belt_Mk328_T_Blue", "FA_PylonWeapon_2000Rnd_65x39_Belt_Mk328_T_Orange", \
+    "FA_PylonWeapon_2000Rnd_65x39_Belt_XM892_T_Red", "FA_PylonWeapon_2000Rnd_65x39_Belt_XM892_T_Yellow", "FA_PylonWeapon_2000Rnd_65x39_Belt_XM892_T_Green", \
+    "FA_PylonWeapon_2000Rnd_65x39_Belt_XM892_T_White", "FA_PylonWeapon_2000Rnd_65x39_Belt_XM892_T_Blue", "FA_PylonWeapon_2000Rnd_65x39_Belt_XM892_T_Orange", \
+    "FA_PylonWeapon_2000Rnd_65x39_Belt_Mk331_AP_T_Red", "FA_PylonWeapon_2000Rnd_65x39_Belt_Mk331_AP_T_Yellow", "FA_PylonWeapon_2000Rnd_65x39_Belt_Mk331_AP_T_Green", \
+    "FA_PylonWeapon_2000Rnd_65x39_Belt_Mk331_AP_T_White", "FA_PylonWeapon_2000Rnd_65x39_Belt_Mk331_AP_T_Blue", "FA_PylonWeapon_2000Rnd_65x39_Belt_Mk331_AP_T_Orange"
+
 #define FA_MAGS_338 \
     "FA_b_200Rnd_338_Mk372", "FA_200Rnd_338_Mk372", \
     "FA_b_200Rnd_338_Mk372_T_Red", "FA_200Rnd_338_Mk372_T_Red", "FA_b_200Rnd_338_Mk372_T_Yellow", "FA_200Rnd_338_Mk372_T_Yellow", "FA_b_200Rnd_338_Mk372_T_Green", "FA_200Rnd_338_Mk372_T_Green", \
@@ -45,7 +66,7 @@
 class CfgWeapons {
     // 7.62 coax + RCWS
     class MGun;
-    class LMG_RCWS: MGun     { magazines[] += { FA_MAGS_762 }; };
+    class LMG_RCWS: MGun     { magazines[] += { FA_MAGS_762, FA_MAGS_65_PYLON }; };
     class LMG_coax: LMG_RCWS { magazines[] += { FA_MAGS_762 }; };
 
     // .338 coax (SPMG-based; _amv is the Aegis Marshall ATGM variant)

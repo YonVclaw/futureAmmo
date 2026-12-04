@@ -82,7 +82,7 @@ class CfgMagazines {
 
     // ---- CSAT RC40 revolver-GL shells (ASh-12 GL) ----
     // On the RF RC40 shell bodies; registered into the CBA 40mm GL wells (see
-    // CfgMagazinewells.hpp), the same wells RF's own RC40 rounds use.
+    // CfgMagazineWells.hpp), the same wells RF's own RC40 rounds use.
     class 1Rnd_RC40_HE_shell_RF;
     class 1Rnd_RC40_SmokeWhite_shell_RF;
     class FA_1Rnd_RC40_HEP: 1Rnd_RC40_HE_shell_RF { author = QAUTHOR; ammo = "FA_ammo_RC40_HEP"; displayName = "[Ghost] RC40 HE-P"; descriptionShort = "RC40 programmable airburst HE (2040)<br/>Impact / delay / airburst (Mk364 dial)"; };

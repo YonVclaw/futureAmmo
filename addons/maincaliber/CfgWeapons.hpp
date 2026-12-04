@@ -45,9 +45,10 @@ class CfgWeapons {
     class cannon_120mm: CannonCore {
         magazines[] += { FA_MAGS_120MM };
     };
-    class cannon_120mm_long: cannon_120mm {
-        magazines[] += { FA_MAGS_120MM };
-    };
+    // cannon_120mm_long (Kuma / Leopard) is deliberately NOT reopened: it
+    // inherits magazines[] from cannon_120mm, so it already gets the list above.
+    // A += on it here replaced the inherited vanilla list with only the FA
+    // magazines, and every Kuma spawned with incompatible (empty) cannon ammo.
     class cannon_125mm: CannonCore {
         magazines[] += {
             "FA_24Rnd_125mm_APFSDS",

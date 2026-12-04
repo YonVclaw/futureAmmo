@@ -72,4 +72,4 @@ class CfgPatches {
 #include "CfgAmmo.hpp"
 #include "CfgMagazines.hpp"
 #include "CfgWeapons.hpp"
-#include "CfgMagazinewells.hpp"
+#include "CfgMagazineWells.hpp"

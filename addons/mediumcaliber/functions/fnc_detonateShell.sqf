@@ -1,9 +1,9 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Applies proximity-burst effect and distance-scaled damage to all UAVs and
- * infantry within the lethal radius (drones for counter-UAS, infantry for
- * defilade defeat). Routes damage via remoteExec for non-local targets.
+ * Bursts the shell at the fuze point (its own HE and ACE frag hit infantry and
+ * vehicles) and adds distance-scaled damage to UAVs within the lethal radius.
+ * Routes UAV damage via remoteExec for non-local targets.
  * Generalized from the anti-drone module's fnc_detonateAD.sqf.
  *
  * Arguments:
@@ -30,8 +30,15 @@ params [
 // - far enough that the falloff below would otherwise return zero damage.
 if (count _burstPos < 3) then { _burstPos = getPosASL _proj; };
 private _bpos = ASLToAGL _burstPos;
-"SmallSecondary" createVehicle _bpos;
 
+// Burst the real shell at the fuze point so its own HE (indirectHit) and ACE
+// frag do the damage. Deleting it instead (the old behaviour) threw the warhead
+// away: vehicles took nothing, and the scripted setDamage below is ignored by
+// ACE medical, so infantry took nothing either.
+_proj setPosASL _burstPos;
+triggerAmmo _proj;
+
+// Extra scripted kill chance on drones only (counter-UAS tuning settings).
 {
     private _f = 1 - ((_burstPos distance (getPosASL _x)) / _lethal);
     if (_f > 0) then {
@@ -42,8 +49,4 @@ private _bpos = ASLToAGL _burstPos;
             [_x, _newDmg] remoteExec ["setDamage", _x];
         };
     };
-} forEach ((_bpos nearEntities [["Air", "UAV", "CAManBase"], _lethal]) select {
-    unitIsUAV _x || {_x isKindOf "CAManBase"}
-});
-
-deleteVehicle _proj;
+} forEach ((_bpos nearEntities [["Air", "UAV"], _lethal]) select { unitIsUAV _x });

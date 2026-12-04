@@ -10,3 +10,4 @@ PREP(jammer);
 PREP(enemiesNear);
 PREP(notify);
 PREP(jamUAV);
+PREP(empFx);

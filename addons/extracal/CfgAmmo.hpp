@@ -1,6 +1,6 @@
 // CBA-well caliber gaps — 2040. 9x39 (East spec-ops), 14.5x114 (East heavy MG /
 // anti-materiel), 5.7x28 (West PDW). Each round's magazine joins the caliber's
-// CBA magazineWell (CfgMagazinewells.hpp), so it works on every mod's weapon in
+// CBA magazineWell (CfgMagazineWells.hpp), so it works on every mod's weapon in
 // that caliber. ACE metric props (caliber/length mm, mass g) drive Advanced
 // Ballistics. Base ammo classes are vanilla PLACEHOLDERS — reparent to the
 // caliber's real mod ammo for correct visuals/model.

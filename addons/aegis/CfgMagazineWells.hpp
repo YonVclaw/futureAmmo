@@ -4,7 +4,7 @@
 //  listed as-is; 7.62x54R and .50 use the fitted mags from this addon's
 //  CfgMagazines.hpp. (Atlas AUG/FAMAS wells live in ghostfa_atlas.)
 // =====================================================================
-class CfgMagazinewells {
+class CfgMagazineWells {
     // ---- 7.62x51 — SR25 (Aegis) ----
     class Aegis_SR25_762x51 {
         ADDON[] += {

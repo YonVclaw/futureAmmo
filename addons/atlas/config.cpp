@@ -19,4 +19,4 @@ class CfgPatches {
     };
 };
 
-#include "CfgMagazinewells.hpp"
+#include "CfgMagazineWells.hpp"

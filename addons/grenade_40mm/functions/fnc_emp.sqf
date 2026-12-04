@@ -34,11 +34,10 @@ params [
 } forEach (_pos nearEntities [["Air", "UAV"], _radius]);
 
 {
-    if (local _x && {hasInterface}) then {
-        "dynamicBlur" ppEffectEnable true;
-        "dynamicBlur" ppEffectAdjust [6]; "dynamicBlur" ppEffectCommit 0.1;
-        [{ "dynamicBlur" ppEffectAdjust [0]; "dynamicBlur" ppEffectCommit 1.5 }, [], _dur] call CBA_fnc_waitAndExecute;
-        hint parseText "<t color='#ffcc00'>** EMP — systems disrupted **</t>";
+    // This runs on the shooter's machine only, so send the screen effect to
+    // each affected player's own machine.
+    if (isPlayer _x) then {
+        [_dur] remoteExec [QFUNC(empFx), _x];
     };
     // HOOK: Drongo EW jam call on _x here
     if (GVAR(hasDEW)) then {};

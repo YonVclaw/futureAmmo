@@ -1,6 +1,6 @@
 // FA rounds on rearma's own Chinese magazine bodies, so the arsenal and the
 // weapon show the right model. Every magazine joins the rearma well its body
-// already lives in (CfgMagazinewells.hpp). Rifle / MG loads carry the full
+// already lives in (CfgMagazineWells.hpp). Rifle / MG loads carry the full
 // tracer set; shot, SMG, pistol, grenade and missile loads have none. The
 // QJS-201 belt body fires a tracer every third round, so FA's base belts reset
 // that and tracers only come from the _T_ variants.

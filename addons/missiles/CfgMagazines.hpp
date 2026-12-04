@@ -2,7 +2,8 @@
 // natures. Vehicle turrets receive them via the CfgWeapons.hpp magazines[]
 // patches (mediumcaliber pattern); the Pylon* variants inherit their vanilla
 // parent's hardpoints[] + pylonWeapon, so they appear in the dynamic-loadout
-// (pylon) editor with no vehicle patching at all.
+// (pylon) editor with no vehicle patching. Each one must still be listed on its
+// pylonWeapon in CfgWeapons.hpp, or the pylon loads with 0 ammo.
 class CfgMagazines {
     // Ground Titan bodies (Kamysh-style 2-tube, Cheetah-style 4-tube)
     class 2Rnd_GAT_missiles;
@@ -15,9 +16,10 @@ class CfgMagazines {
     class 12Rnd_PG_missiles;
     class 24Rnd_PG_missiles;
     class PylonRack_12Rnd_PG_missiles;
-    // Macer bodies (CAS jets)
+    // Macer bodies (CAS jets). There is no vanilla PylonMissile_1Rnd_Missile_AGM_02_F;
+    // the 1-round Macer pylon is PylonRack_1Rnd_Missile_AGM_02_F.
     class 6Rnd_Missile_AGM_02_F;
-    class PylonMissile_1Rnd_Missile_AGM_02_F;
+    class PylonRack_1Rnd_Missile_AGM_02_F;
 
     // =========================================================
     // BGM-185 Broadsword — ground-vehicle ATGM
@@ -65,7 +67,7 @@ class CfgMagazines {
         ammo = "FA_M_AGM205_Warhammer";
         count = 2;
     };
-    class FA_PylonMissile_1Rnd_AGM205_Warhammer: PylonMissile_1Rnd_Missile_AGM_02_F {
+    class FA_PylonMissile_1Rnd_AGM205_Warhammer: PylonRack_1Rnd_Missile_AGM_02_F {
         author = QAUTHOR;
         displayName = "[Ghost] 1x AGM-205 Warhammer";
         descriptionShort = "AGM-205 Warhammer (2040)<br/>Standoff penetrating blast-frag, anti-structure / anti-ship — 25 km";
@@ -179,7 +181,6 @@ class CfgMagazines {
     // =========================================================
     class PylonMissile_1Rnd_Missile_AA_04_F;
     class PylonMissile_1Rnd_Missile_AA_03_F;
-    class PylonRack_1Rnd_Missile_AGM_02_F;
 
     // Short-range IR AA
     class FA_Pylon_1Rnd_aair_B: PylonMissile_1Rnd_Missile_AA_04_F { author = QAUTHOR; ammo = "FA_M_AIM9X3"; displayName = "[Ghost] AIM-9X Blk III"; descriptionShort = "Short-range IR AA (2040)<br/>Imaging IR, high off-boresight — 35 km"; };

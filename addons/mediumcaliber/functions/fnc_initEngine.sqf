@@ -37,7 +37,10 @@ GVAR(params) = createHashMap;
 ];
 
 ["AllVehicles", "fired", {
-    params ["_unit", "_weapon", "_muzzle", "_mode", "_ammo", "_mag", "_proj"];
+    params ["_unit", "_weapon", "_muzzle", "_mode", "_ammo", "_mag", "_proj", "_gunner"];
+    // Track only on the machine that fired the shot. Fired runs on every
+    // machine, so without this each client would burst its own copy.
+    if (!local ([_gunner, _unit] select (isNull _gunner))) exitWith {};
     if (GVAR(enableAirburst) && {_ammo in GVAR(params)}) then {
         [_proj, _ammo, _unit] call FUNC(trackShell);
     };

@@ -325,5 +325,5 @@ class CfgPatches {
 #include "CBA_DisposableLaunchers.hpp"
 #include "CfgAmmo.hpp"
 #include "CfgMagazines.hpp"
-#include "CfgMagazinewells.hpp"
+#include "CfgMagazineWells.hpp"
 #include "CfgWeapons.hpp"

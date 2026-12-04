@@ -1,6 +1,6 @@
 // FA rounds on rearma's own Russian magazine bodies, so the arsenal and the
 // weapon show the right model. Every magazine joins the rearma well its body
-// already lives in (CfgMagazinewells.hpp). Rifle / MG loads carry the full
+// already lives in (CfgMagazineWells.hpp). Rifle / MG loads carry the full
 // tracer set; shot, pistol and underwater loads have none. Drum and belt
 // bodies that fire a tracer every third round are reset so tracers only come
 // from the _T_ variants.
